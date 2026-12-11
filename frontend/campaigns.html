@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign Management & Control - SegmentAI</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo"><i class="fa-solid fa-chart-pie"></i></div>
+                <div>
+                    <div class="brand-title">SegmentAI</div>
+                    <div class="brand-subtitle">Marketing Analytics</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Overview</div>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="customers.html" class="nav-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="segmentation.html" class="nav-link">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>AI Segmentation</span>
+                </a>
+
+                <div class="sidebar-section-title">Strategy & Automation</div>
+                <a href="marketing-strategy.html" class="nav-link">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                    <span>Marketing Strategy</span>
+                </a>
+                <a href="recommendations.html" class="nav-link">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Recommendations</span>
+                </a>
+                <a href="campaigns.html" class="nav-link active">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>Campaigns</span>
+                </a>
+
+                <div class="sidebar-section-title">Insights</div>
+                <a href="analytics.html" class="nav-link">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="javascript:void(0)" onclick="Auth.logout()" class="nav-link text-danger">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button id="sidebar-toggle" class="sidebar-toggle-btn" title="Toggle navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h1 class="page-title">Digital Marketing Campaigns & Control</h1>
+                        <p class="page-subtitle" style="margin: 0; font-size: 0.8125rem; color: var(--slate-500);">
+                            Lifecycle Management, Multi-Stage Funnel Simulation, SOSTAC Control & Optimization
+                        </p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button" id="new-campaign-btn" class="btn btn-primary" onclick="openCreateCampaignModal()">
+                        <i class="fa-solid fa-plus me-1"></i> New Campaign
+                    </button>
+                    <div class="admin-profile">
+                        <div class="admin-avatar">A</div>
+                        <div class="admin-info">
+                            <div class="admin-name" id="topbar-admin-name">Admin Manager</div>
+                            <div class="admin-role" id="topbar-admin-role">Head of Marketing</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="app-content">
+                <!-- Academic Simulation Disclaimer Banner -->
+                <div class="card" style="margin-bottom: 1.25rem; background: #eff6ff; border-color: #bfdbfe; padding: 0.875rem 1.25rem;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fa-solid fa-flask-vial" style="color: var(--primary); font-size: 1.25rem;"></i>
+                            <div>
+                                <strong style="color: var(--primary); font-size: 0.875rem;">Digital Marketing Simulation Engine:</strong>
+                                <span style="font-size: 0.8125rem; color: var(--slate-700);">
+                                    Campaign performance is mathematically simulated based on actual database cohorts. No external email/WhatsApp APIs are invoked.
+                                </span>
+                            </div>
+                        </div>
+                        <span class="badge badge-segment-regular" style="font-size: 0.75rem;">Academic Sandbox</span>
+                    </div>
+                </div>
+
+                <!-- Campaign Overview KPIs -->
+                <div id="campaign-kpis" class="kpi-grid">
+                    <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                        <div class="spinner"></div>
+                        <p style="color: var(--slate-500); font-size: 0.875rem;">Loading campaign metrics...</p>
+                    </div>
+                </div>
+
+                <!-- Filter & Search Toolbar -->
+                <div class="filter-toolbar">
+                    <div class="filter-group" style="flex-wrap: wrap; gap: 0.75rem;">
+                        <select id="filter-camp-segment" class="form-control" style="min-width: 170px;">
+                            <option value="">All Segments</option>
+                            <option value="Premium Customer">Premium Customers</option>
+                            <option value="Regular Customer">Regular Customers</option>
+                            <option value="New Customer">New Customers</option>
+                            <option value="Inactive Customer">Inactive Customers</option>
+                        </select>
+
+                        <select id="filter-camp-status" class="form-control" style="min-width: 150px;">
+                            <option value="">All Statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Scheduled">Scheduled</option>
+                            <option value="Draft">Draft</option>
+                            <option value="Paused">Paused</option>
+                        </select>
+
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="campaign-search" placeholder="Search campaign, category or offer...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campaigns Table Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Campaign Directory & Funnel Execution</h3>
+                            <p class="card-subtitle">Manage lifecycles, simulate funnels, and monitor SOSTAC control metrics</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline" onclick="loadCampaignsData()">
+                            <i class="fa-solid fa-rotate me-1"></i> Refresh
+                        </button>
+                    </div>
+
+                    <div id="campaigns-table-container" class="table-responsive">
+                        <!-- Populated by campaigns.js -->
+                    </div>
+                </div>
+
+                <!-- Charts Section: Revenue and Funnel Comparisons -->
+                <div class="charts-grid" style="margin-top: 1.5rem;">
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Simulated Revenue by Campaign</h3>
+                                <p class="card-subtitle">Top-performing digital marketing campaigns</p>
+                            </div>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 280px;">
+                            <canvas id="chart-campaign-revenue"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Conversion Rate by Marketing Channel</h3>
+                                <p class="card-subtitle">Omnichannel effectiveness across cohorts</p>
+                            </div>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 280px;">
+                            <canvas id="chart-channel-performance"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Campaign Detail & Control Modal -->
+    <div id="campaign-detail-modal" class="modal modal-overlay" style="display: none;">
+        <div class="modal-backdrop" onclick="closeCampaignDetailModal()"></div>
+        <div class="modal-dialog" style="max-width: 900px; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title" id="modal-camp-name">Campaign Details</h3>
+                    <div id="modal-camp-badges" style="display: flex; gap: 0.5rem; margin-top: 0.35rem;"></div>
+                </div>
+                <button type="button" class="modal-close modal-close-btn" onclick="closeCampaignDetailModal()">&times;</button>
+            </div>
+
+            <div class="modal-body" id="modal-camp-body">
+                <!-- Content injected by JavaScript -->
+            </div>
+
+            <div class="modal-footer" id="modal-camp-footer" style="display: flex; justify-content: space-between; align-items: center;">
+                <!-- Action triggers injected by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Campaign Modal -->
+    <div id="create-campaign-modal" class="modal modal-overlay" style="display: none;">
+        <div class="modal-backdrop" onclick="closeCreateCampaignModal()"></div>
+        <div class="modal-dialog" style="max-width: 650px;">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title">Launch New Digital Marketing Campaign</h3>
+                    <p style="font-size: 0.8125rem; color: var(--slate-500); margin: 0;">Define targeting, strategy, channel, and promotional offer</p>
+                </div>
+                <button type="button" class="modal-close modal-close-btn" onclick="closeCreateCampaignModal()">&times;</button>
+            </div>
+
+            <form id="create-campaign-form">
+                <div class="modal-body">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label">Campaign Name *</label>
+                            <input type="text" id="new-camp-name" class="form-control" required placeholder="e.g. VIP Concierge Flash Drop">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Target Segment *</label>
+                            <select id="new-camp-segment" class="form-control" required>
+                                <option value="Premium Customer">Premium Customer</option>
+                                <option value="Regular Customer">Regular Customer</option>
+                                <option value="New Customer">New Customer</option>
+                                <option value="Inactive Customer">Inactive Customer</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Marketing Channel *</label>
+                            <select id="new-camp-channel" class="form-control" required>
+                                <option value="Email Marketing">Email Marketing</option>
+                                <option value="WhatsApp Marketing">WhatsApp Marketing</option>
+                                <option value="Social Media Marketing">Social Media Marketing</option>
+                                <option value="Push Notifications">Push Notifications</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Product Category *</label>
+                            <select id="new-camp-category" class="form-control" required>
+                                <option value="All">All Categories</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Fashion">Fashion</option>
+                                <option value="Home">Home</option>
+                                <option value="Beauty">Beauty</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Books">Books</option>
+                                <option value="Grocery">Grocery</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Promotional Offer *</label>
+                            <input type="text" id="new-camp-offer" class="form-control" required placeholder="e.g. 20% Weekend VIP Voucher">
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label">Objective (SOSTAC - O) *</label>
+                            <input type="text" id="new-camp-objective" class="form-control" required placeholder="e.g. Maximize basket size and VIP repeat orders">
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label">Strategy (SOSTAC - S) *</label>
+                            <input type="text" id="new-camp-strategy" class="form-control" required placeholder="e.g. White-glove concierge communication with early drop access">
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label">Marketing Message Copy *</label>
+                            <textarea id="new-camp-message" class="form-control" rows="3" required placeholder="Hello [Name], as a valued customer, unlock exclusive benefits..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Start Date</label>
+                            <input type="date" id="new-camp-start" class="form-control" value="2026-10-01">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">End Date</label>
+                            <input type="date" id="new-camp-end" class="form-control" value="2026-10-31">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeCreateCampaignModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-plus me-1"></i> Create Campaign
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/campaigns.js"></script>
+</body>
+</html>

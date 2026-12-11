@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics & Store Performance - SegmentAI Marketing</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo"><i class="fa-solid fa-chart-pie"></i></div>
+                <div>
+                    <div class="brand-title">SegmentAI</div>
+                    <div class="brand-subtitle">Marketing Analytics</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Overview</div>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="customers.html" class="nav-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="segmentation.html" class="nav-link">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>AI Segmentation</span>
+                </a>
+
+                <div class="sidebar-section-title">Strategy & Automation</div>
+                <a href="marketing-strategy.html" class="nav-link">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                    <span>Marketing Strategy</span>
+                </a>
+                <a href="recommendations.html" class="nav-link">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Recommendations</span>
+                </a>
+                <a href="campaigns.html" class="nav-link">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>Campaigns</span>
+                </a>
+
+                <div class="sidebar-section-title">Insights</div>
+                <a href="analytics.html" class="nav-link active">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="javascript:void(0)" onclick="Auth.logout()" class="nav-link text-danger">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button id="sidebar-toggle" class="sidebar-toggle-btn" title="Toggle navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Performance Analytics</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="admin-profile">
+                        <div class="admin-avatar">A</div>
+                        <div class="admin-info">
+                            <div class="admin-name" id="topbar-admin-name">Admin Manager</div>
+                            <div class="admin-role" id="topbar-admin-role">Head of Marketing</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="app-content">
+                <!-- KPI Banner Cards -->
+                <div id="analytics-kpis" class="kpi-grid">
+                    <!-- Populated by analytics.js -->
+                </div>
+
+                <!-- Charts Grid 1: Segments & Revenue -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Customer Distribution by Segment</h3>
+                                <p class="card-subtitle">AI-derived customer cohort proportions</p>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-analytics-segments"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Revenue Share by Segment</h3>
+                                <p class="card-subtitle">Gross merchandise volume per customer group</p>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-analytics-revenue"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid 2: Categories & Recency -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Category Sales & Headcount</h3>
+                                <p class="card-subtitle">Performance across favorite merchandise categories</p>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-analytics-categories"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Customer Engagement & Recency Trend</h3>
+                                <p class="card-subtitle">Purchase activity distribution across cohorts</p>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-analytics-activity"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Performance Matrix -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Category Financial Matrix</h3>
+                            <p class="card-subtitle">Detailed breakdown of revenue, customer volume, and average order size</p>
+                        </div>
+                    </div>
+
+                    <div id="category-table-container" class="table-responsive">
+                        <!-- Populated by analytics.js -->
+                    </div>
+                </div>
+
+                <!-- Digital Marketing Campaign Analytics (Phase 8) -->
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">
+                                <i class="fa-solid fa-bullhorn text-primary me-2"></i>Digital Marketing Campaign Performance Analytics
+                            </h3>
+                            <p class="card-subtitle">Aggregated multi-channel campaign simulations, conversion funnels, and cohort ROI</p>
+                        </div>
+                        <a href="campaigns.html" class="btn btn-sm btn-outline">
+                            View All Campaigns <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+
+                    <!-- Campaign KPI Summary -->
+                    <div id="analytics-campaign-kpis" class="kpi-grid" style="padding: 0 1.25rem 1rem 1.25rem; margin-bottom: 0;">
+                        <!-- Injected by analytics.js -->
+                    </div>
+
+                    <!-- Charts Grid: Segment Performance & Channel Breakdown -->
+                    <div class="charts-grid" style="padding: 0 1.25rem 1rem 1.25rem;">
+                        <div class="chart-card" style="border: 1px solid var(--slate-200);">
+                            <div class="card-header">
+                                <div>
+                                    <h4 style="font-size: 0.9375rem; font-weight: 700; color: var(--slate-800); margin: 0;">
+                                        Campaign Performance by Customer Segment
+                                    </h4>
+                                    <p class="card-subtitle">Simulated revenue generated across AI customer cohorts</p>
+                                </div>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-campaign-segment"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card" style="border: 1px solid var(--slate-200);">
+                            <div class="card-header">
+                                <div>
+                                    <h4 style="font-size: 0.9375rem; font-weight: 700; color: var(--slate-800); margin: 0;">
+                                        Channel Effectiveness Matrix
+                                    </h4>
+                                    <p class="card-subtitle">Audience reach and conversion efficiency by channel</p>
+                                </div>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-campaign-channel"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Campaigns Leaderboard Table -->
+                    <div style="padding: 0 1.25rem 1.25rem 1.25rem;">
+                        <h4 style="font-size: 0.9375rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--slate-800);">
+                            <i class="fa-solid fa-trophy text-warning me-2"></i>Top Performing Campaigns Leaderboard
+                        </h4>
+                        <div id="top-campaigns-table-container" class="table-responsive">
+                            <!-- Populated by analytics.js -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/analytics.js"></script>
+</body>
+</html>

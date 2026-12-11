@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Recommendations - SegmentAI Marketing</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .rec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 1.5rem;
+        }
+        .rec-card {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--slate-200);
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        }
+        .rec-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .rec-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.85rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--slate-100);
+        }
+        .rec-offer-badge {
+            background-color: var(--success-light);
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            padding: 0.4rem 0.65rem;
+            border-radius: var(--radius-md);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            margin: 0.75rem 0;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo"><i class="fa-solid fa-chart-pie"></i></div>
+                <div>
+                    <div class="brand-title">SegmentAI</div>
+                    <div class="brand-subtitle">Marketing Analytics</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Overview</div>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="customers.html" class="nav-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="segmentation.html" class="nav-link">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>AI Segmentation</span>
+                </a>
+
+                <div class="sidebar-section-title">Strategy & Automation</div>
+                <a href="marketing-strategy.html" class="nav-link">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                    <span>Marketing Strategy</span>
+                </a>
+                <a href="recommendations.html" class="nav-link active">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Recommendations</span>
+                </a>
+                <a href="campaigns.html" class="nav-link">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>Campaigns</span>
+                </a>
+
+                <div class="sidebar-section-title">Insights</div>
+                <a href="analytics.html" class="nav-link">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="javascript:void(0)" onclick="Auth.logout()" class="nav-link text-danger">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Topbar -->
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button id="sidebar-toggle" class="sidebar-toggle-btn" title="Toggle navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Personalized Recommendations</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="admin-profile">
+                        <div class="admin-avatar">A</div>
+                        <div class="admin-info">
+                            <div class="admin-name" id="topbar-admin-name">Admin Manager</div>
+                            <div class="admin-role" id="topbar-admin-role">Head of Marketing</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="app-content">
+                <!-- Filter Toolbar -->
+                <div class="filter-toolbar">
+                    <div class="filter-group">
+                        <select id="filter-rec-segment" class="form-control" style="min-width: 170px;">
+                            <option value="">All Segments</option>
+                            <option value="Premium Customer">Premium</option>
+                            <option value="Regular Customer">Regular</option>
+                            <option value="New Customer">New</option>
+                            <option value="Inactive Customer">Inactive</option>
+                        </select>
+
+                        <select id="filter-rec-category" class="form-control" style="min-width: 160px;">
+                            <option value="">All Categories</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Beauty">Beauty</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Home">Home</option>
+                            <option value="Books">Books</option>
+                            <option value="Grocery">Grocery</option>
+                        </select>
+
+                        <div class="search-box" style="min-width: 220px;">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="filter-rec-campaign" placeholder="Search campaign...">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label style="font-size: 0.8125rem; color: var(--slate-500);">Per page:</label>
+                        <select id="filter-rec-limit" class="form-control" style="width: 75px;">
+                            <option value="9" selected>9</option>
+                            <option value="18">18</option>
+                            <option value="36">36</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Recommendation Cards Grid -->
+                <div id="recommendations-grid" class="rec-grid">
+                    <!-- Populated by recommendations.js -->
+                </div>
+
+                <!-- Pagination Container -->
+                <div id="rec-pagination" class="pagination-container" style="display: none;">
+                    <div id="rec-pagination-info"></div>
+                    <div id="rec-pagination-nav" class="pagination-nav"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/recommendations.js"></script>
+</body>
+</html>

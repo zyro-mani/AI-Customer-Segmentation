@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Digital Marketing Strategy (SOSTAC) - SegmentAI</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .customer-selector-bar {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--slate-200);
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+        .preset-pills {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .preset-btn {
+            font-size: 0.775rem;
+            padding: 0.3rem 0.75rem;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--slate-300);
+            background: var(--slate-50);
+            color: var(--slate-700);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .preset-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .sostac-stage-letter {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), #818cf8);
+            color: var(--white);
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo"><i class="fa-solid fa-chart-pie"></i></div>
+                <div>
+                    <div class="brand-title">SegmentAI</div>
+                    <div class="brand-subtitle">Marketing Analytics</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Overview</div>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="customers.html" class="nav-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="segmentation.html" class="nav-link">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>AI Segmentation</span>
+                </a>
+
+                <div class="sidebar-section-title">Strategy & Automation</div>
+                <a href="marketing-strategy.html" class="nav-link active">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                    <span>Marketing Strategy</span>
+                </a>
+                <a href="recommendations.html" class="nav-link">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Recommendations</span>
+                </a>
+                <a href="campaigns.html" class="nav-link">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>Campaigns</span>
+                </a>
+
+                <div class="sidebar-section-title">Insights</div>
+                <a href="analytics.html" class="nav-link">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="javascript:void(0)" onclick="Auth.logout()" class="nav-link text-danger">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Topbar -->
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button id="sidebar-toggle" class="sidebar-toggle-btn" title="Toggle navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Personalized Digital Marketing Strategy</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="admin-profile">
+                        <div class="admin-avatar">A</div>
+                        <div class="admin-info">
+                            <div class="admin-name" id="topbar-admin-name">Admin Manager</div>
+                            <div class="admin-role" id="topbar-admin-role">Head of Marketing</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="app-content">
+                <!-- Customer Selection Bar -->
+                <div class="customer-selector-bar">
+                    <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                        <div>
+                            <label class="form-label" style="margin-bottom: 0.2rem;">Select Target Customer:</label>
+                            <select id="customer-select" class="form-control" style="min-width: 280px;">
+                                <option value="">Loading customer records...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label" style="margin-bottom: 0.2rem;">Cohort Presets:</label>
+                            <div class="preset-pills">
+                                <button type="button" class="preset-btn" onclick="selectPresetCohort('Premium')">
+                                    <i class="fa-solid fa-crown text-warning me-1"></i> VIP Premium
+                                </button>
+                                <button type="button" class="preset-btn" onclick="selectPresetCohort('Regular')">
+                                    <i class="fa-solid fa-user-check text-primary me-1"></i> Regular
+                                </button>
+                                <button type="button" class="preset-btn" onclick="selectPresetCohort('New')">
+                                    <i class="fa-solid fa-sparkles text-success me-1"></i> New
+                                </button>
+                                <button type="button" class="preset-btn" onclick="selectPresetCohort('Inactive')">
+                                    <i class="fa-solid fa-user-clock text-danger me-1"></i> Inactive
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-outline btn-sm" onclick="loadStrategyForSelectedCustomer()">
+                        <i class="fa-solid fa-arrows-rotate"></i> Refresh Plan
+                    </button>
+                </div>
+
+                <!-- Customer Profile Card -->
+                <div id="customer-profile-banner" class="card" style="margin-bottom: 2rem;">
+                    <!-- Dynamically populated -->
+                </div>
+
+                <!-- SOSTAC 6-Stage Framework Section -->
+                <div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                        <div>
+                            <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">
+                                <i class="fa-solid fa-layer-group text-primary me-2"></i>SOSTAC Strategic Marketing Model
+                            </h2>
+                            <p style="font-size: 0.8125rem; color: var(--slate-500);">
+                                PR Smith's industry-standard digital marketing strategy framework dynamically tailored to customer profile
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="sostac-cards-container" class="sostac-container">
+                        <!-- 6 SOSTAC stages dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/marketing-strategy.js"></script>
+</body>
+</html>
+

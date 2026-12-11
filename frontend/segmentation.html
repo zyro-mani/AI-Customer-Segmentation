@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Customer Segmentation - SegmentAI Marketing</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo"><i class="fa-solid fa-chart-pie"></i></div>
+                <div>
+                    <div class="brand-title">SegmentAI</div>
+                    <div class="brand-subtitle">Marketing Analytics</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Overview</div>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="customers.html" class="nav-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="segmentation.html" class="nav-link active">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>AI Segmentation</span>
+                </a>
+
+                <div class="sidebar-section-title">Strategy & Automation</div>
+                <a href="marketing-strategy.html" class="nav-link">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                    <span>Marketing Strategy</span>
+                </a>
+                <a href="recommendations.html" class="nav-link">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Recommendations</span>
+                </a>
+                <a href="campaigns.html" class="nav-link">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>Campaigns</span>
+                </a>
+
+                <div class="sidebar-section-title">Insights</div>
+                <a href="analytics.html" class="nav-link">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="javascript:void(0)" onclick="Auth.logout()" class="nav-link text-danger">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Topbar -->
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button id="sidebar-toggle" class="sidebar-toggle-btn" title="Toggle navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">AI Customer Segmentation</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="admin-profile">
+                        <div class="admin-avatar">A</div>
+                        <div class="admin-info">
+                            <div class="admin-name" id="topbar-admin-name">Admin Manager</div>
+                            <div class="admin-role" id="topbar-admin-role">Head of Marketing</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="app-content">
+                <!-- Header Banner -->
+                <div class="card" style="margin-bottom: 2rem; background: linear-gradient(135deg, #1e1b4b, #312e81); color: var(--white); border: none;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <span class="badge" style="background: rgba(255,255,255,0.15); color: #e0e7ff; margin-bottom: 0.5rem;">Unsupervised Machine Learning</span>
+                            <h2 style="font-size: 1.45rem; font-weight: 700;">K-Means Behavioral Cluster Engine</h2>
+                            <p style="font-size: 0.875rem; color: #c7d2fe; max-width: 650px; margin-top: 0.35rem;">
+                                Customer cohorts dynamically partitioned via Scikit-Learn K-Means (K=4) with StandardScaler normalization across spending, order frequency, recency, income, and age.
+                            </p>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #a5b4fc;">Active Clusters</div>
+                            <div style="font-size: 2.25rem; font-weight: 800; line-height: 1;">4 Groups</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Segment Profile Cards Grid -->
+                <div id="segment-cards-grid" class="kpi-grid">
+                    <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                        <div class="spinner"></div>
+                        <p class="state-message">Loading AI segment profiles...</p>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <!-- Chart 1: Segment Distribution -->
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Cluster Population Breakdown</h3>
+                                <p class="card-subtitle">Headcount and percentage share per cluster</p>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="seg-chart-donut"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Average Spending Comparison -->
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Cluster Spending vs. Frequency</h3>
+                                <p class="card-subtitle">Mean lifetime spend against order counts</p>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="seg-chart-bar"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segment Comparison Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Cluster Centroid Statistics Matrix</h3>
+                            <p class="card-subtitle">Direct behavioral metrics aggregated from SQLite database</p>
+                        </div>
+                    </div>
+
+                    <div id="segment-table-container" class="table-responsive">
+                        <!-- Populated by segmentation.js -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/segmentation.js"></script>
+</body>
+</html>

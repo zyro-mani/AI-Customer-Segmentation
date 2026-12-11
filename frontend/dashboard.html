@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Dashboard - SegmentAI Marketing</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <div>
+                    <div class="brand-title">SegmentAI</div>
+                    <div class="brand-subtitle">Marketing Analytics</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Overview</div>
+                <a href="dashboard.html" class="nav-link active">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="customers.html" class="nav-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="segmentation.html" class="nav-link">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>AI Segmentation</span>
+                </a>
+
+                <div class="sidebar-section-title">Strategy & Automation</div>
+                <a href="marketing-strategy.html" class="nav-link">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                    <span>Marketing Strategy</span>
+                </a>
+                <a href="recommendations.html" class="nav-link">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Recommendations</span>
+                </a>
+                <a href="campaigns.html" class="nav-link">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>Campaigns</span>
+                </a>
+
+                <div class="sidebar-section-title">Insights</div>
+                <a href="analytics.html" class="nav-link">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="javascript:void(0)" onclick="Auth.logout()" class="nav-link text-danger">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-main">
+            <!-- Top Navigation Bar -->
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button id="sidebar-toggle" class="sidebar-toggle-btn" title="Toggle navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Executive Dashboard</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="topbar-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search customers..." id="global-search" onkeydown="if(event.key==='Enter') window.location.href='customers.html?search=' + encodeURIComponent(this.value)">
+                    </div>
+
+                    <div class="admin-profile">
+                        <div class="admin-avatar">A</div>
+                        <div class="admin-info">
+                            <div class="admin-name" id="topbar-admin-name">Admin Manager</div>
+                            <div class="admin-role" id="topbar-admin-role">Head of Marketing</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="app-content">
+                <!-- System Status Banner -->
+                <div id="health-banner" style="display: none; margin-bottom: 1.5rem;" class="card"></div>
+
+                <!-- KPI Summary Cards Grid -->
+                <div id="kpi-container" class="kpi-grid">
+                    <!-- KPI Cards dynamically populated by dashboard.js -->
+                    <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                        <div class="spinner"></div>
+                        <p style="color: var(--slate-500); font-size: 0.875rem;">Loading real-time KPIs from backend...</p>
+                    </div>
+                </div>
+
+                <!-- Digital Marketing Campaign Performance Overview (Phase 8) -->
+                <div class="card" style="margin-bottom: 1.5rem; padding: 1.25rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+                        <div>
+                            <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-900); margin: 0;">
+                                <i class="fa-solid fa-bullhorn text-primary me-2"></i>Digital Marketing Campaign Performance
+                            </h3>
+                            <p style="font-size: 0.8125rem; color: var(--slate-500); margin: 0;">
+                                Real-time execution simulations, customer reach, and SOSTAC control metrics
+                            </p>
+                        </div>
+                        <a href="campaigns.html" class="btn btn-sm btn-outline">
+                            Manage All Campaigns <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                    <div id="dashboard-campaign-kpis" class="kpi-grid" style="margin-bottom: 0;">
+                        <!-- Injected dynamically by dashboard.js -->
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <!-- Chart 1: Segment Distribution -->
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Customer Segment Distribution</h3>
+                                <p class="card-subtitle">K-Means machine learning cluster allocation</p>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-segments"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Revenue by Segment -->
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Revenue by Segment</h3>
+                                <p class="card-subtitle">Cumulative lifetime spend per customer group</p>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-revenue"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 3: Category Performance -->
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Category Revenue Contribution</h3>
+                                <p class="card-subtitle">Total sales across favorite product categories</p>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-categories"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 4: Segment Recency & Activity -->
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Customer Recency & Activity</h3>
+                                <p class="card-subtitle">Average days elapsed since last purchase</p>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-recency"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Customers Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Recent Customer Activity</h3>
+                            <p class="card-subtitle">Latest active customer profiles and AI segment assignments</p>
+                        </div>
+                        <a href="customers.html" class="btn btn-sm btn-outline">
+                            <span>View All Customers</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div id="recent-customers-container" class="table-responsive">
+                        <!-- Populated by dashboard.js -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Customer Details Modal -->
+    <div id="customer-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title" id="modal-customer-name">Customer Profile</h3>
+                    <p class="card-subtitle" id="modal-customer-id">Customer ID: C000</p>
+                </div>
+                <button class="modal-close" onclick="UI.closeModal('customer-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-customer-body">
+                <!-- Dynamically loaded -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="UI.closeModal('customer-modal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
